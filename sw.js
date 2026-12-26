@@ -1,4 +1,4 @@
-const C='ridegodriver-v1';
+const C='ridegodriver-v2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','style.css','driver.js','config.js','icon.svg','manifest.json','vendor/leaflet.css','vendor/leaflet.js'])));});
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))])));
 self.addEventListener('fetch',e=>{
